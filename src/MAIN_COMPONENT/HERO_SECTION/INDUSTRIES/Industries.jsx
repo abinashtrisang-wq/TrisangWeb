@@ -1,6 +1,9 @@
+// src/MAIN_COMPONENT/HERO_SECTION/INDUSTRIES/Industries.jsx
+
 import React, { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import gsap from "gsap";
+
 import {
   FaHospital,
   FaGraduationCap,
@@ -31,13 +34,23 @@ const Industries = () => {
 
     gsap.fromTo(
       el.querySelector(".heading"),
-      { y: 50, opacity: 0 },
-      { y: 0, opacity: 1, duration: 1 }
+      {
+        y: 50,
+        opacity: 0,
+      },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 1,
+      }
     );
 
     gsap.fromTo(
       el.querySelectorAll(".industry-card"),
-      { y: 60, opacity: 0 },
+      {
+        y: 60,
+        opacity: 0,
+      },
       {
         y: 0,
         opacity: 1,
@@ -52,33 +65,106 @@ const Industries = () => {
   return (
     <section
       ref={sectionRef}
-      className="py-20 bg-white font-inter relative"
+      className="
+        relative
+        overflow-hidden
+        bg-white
+        py-20
+        font-inter
+        transition-all
+        duration-300
+        dark:bg-[#000000]
+      "
     >
-      {/* GRID BACKGROUND */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(0,0,0,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.04)_1px,transparent_1px)] bg-[size:40px_40px]"></div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 text-center">
-        
+      {/* GRID BACKGROUND */}
+      <div
+        className="
+          absolute
+          inset-0
+          bg-[linear-gradient(to_right,rgba(0,0,0,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.04)_1px,transparent_1px)]
+          bg-[size:40px_40px]
+          dark:opacity-[0.03]
+        "
+      />
+
+      <div
+        className="
+          relative
+          z-10
+          mx-auto
+          max-w-7xl
+          px-6
+          text-center
+        "
+      >
+
         {/* HEADER */}
         <div className="heading mb-12">
-          <p className="text-[#037ABC] font-semibold tracking-wider mb-2">
+
+          <p
+            className="
+              mb-2
+              font-semibold
+              tracking-wider
+              text-[#037ABC]
+            "
+          >
             — INDUSTRIES
           </p>
 
-          <h2 className="text-4xl md:text-5xl font-bold font-poppins mb-3">
+          <h2
+            className="
+              mb-3
+              text-4xl
+              font-bold
+              text-black
+              transition-all
+              duration-300
+              md:text-5xl
+              dark:text-white
+            "
+          >
             We Serve{" "}
-            <span className="bg-gradient-to-r from-[#037ABC] to-[#004360] bg-clip-text text-transparent">
+
+            <span
+              className="
+                bg-gradient-to-r
+                from-[#037ABC]
+                to-[#004360]
+                bg-clip-text
+                text-transparent
+              "
+            >
               All Industries
             </span>
           </h2>
 
-          <p className="text-gray-600">
-            Our solutions power businesses across every major sector.
+          <p
+            className="
+              text-gray-600
+              transition-all
+              duration-300
+              dark:text-gray-300
+            "
+          >
+            Our solutions power businesses across
+            every major sector.
           </p>
+
         </div>
 
         {/* CARDS */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-8 gap-5">
+        <div
+          className="
+            grid
+            grid-cols-2
+            gap-5
+            sm:grid-cols-3
+            md:grid-cols-4
+            lg:grid-cols-8
+          "
+        >
           {industries.map((item, index) => (
             <motion.div
               key={index}
@@ -86,20 +172,56 @@ const Industries = () => {
                 y: -8,
                 scale: 1.05,
               }}
-              className="industry-card bg-white border border-gray-200 rounded-xl p-5 flex flex-col items-center justify-center shadow-sm hover:shadow-xl transition duration-300 cursor-pointer"
+              className="
+                industry-card
+                flex
+                cursor-pointer
+                flex-col
+                items-center
+                justify-center
+                rounded-xl
+                border
+                border-gray-200
+                bg-white
+                p-5
+                shadow-sm
+                transition-all
+                duration-300
+                hover:shadow-xl
+                dark:border-white/10
+                dark:bg-[#0f0f0f]
+              "
             >
+
               {/* ICON */}
-              <div className="text-3xl mb-3 text-[#037ABC]">
+              <div
+                className="
+                  mb-3
+                  text-3xl
+                  text-[#037ABC]
+                "
+              >
                 {item.icon}
               </div>
 
               {/* TEXT */}
-              <p className="text-sm font-medium text-gray-700">
+              <p
+                className="
+                  text-sm
+                  font-medium
+                  text-gray-700
+                  transition-all
+                  duration-300
+                  dark:text-gray-200
+                "
+              >
                 {item.name}
               </p>
+
             </motion.div>
           ))}
         </div>
+
       </div>
     </section>
   );

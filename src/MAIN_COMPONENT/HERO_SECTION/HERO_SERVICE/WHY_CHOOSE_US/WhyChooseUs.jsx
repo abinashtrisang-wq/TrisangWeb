@@ -1,6 +1,9 @@
+// src/MAIN_COMPONENT/HERO_SECTION/HERO_SERVICE/WHY_CHOOSE_US/WhyChooseUs.jsx
+
 import React, { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import gsap from "gsap";
+
 import {
   FaAward,
   FaBolt,
@@ -58,7 +61,11 @@ const WhyChooseUs = () => {
     gsap.fromTo(
       el.querySelector(".heading"),
       { y: 50, opacity: 0 },
-      { y: 0, opacity: 1, duration: 1 }
+      {
+        y: 0,
+        opacity: 1,
+        duration: 1,
+      }
     );
 
     gsap.fromTo(
@@ -78,58 +85,169 @@ const WhyChooseUs = () => {
   return (
     <section
       ref={sectionRef}
-      className="py-20 px-6 bg-white relative font-inter"
+      className="
+        relative
+        overflow-hidden
+        bg-white
+        px-6
+        py-20
+        font-inter
+        transition-all
+        duration-300
+        dark:bg-[#000000]
+      "
     >
       {/* GRID BG */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(0,0,0,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.04)_1px,transparent_1px)] bg-[size:40px_40px]"></div>
+      <div
+        className="
+          absolute
+          inset-0
+          bg-[linear-gradient(to_right,rgba(0,0,0,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.04)_1px,transparent_1px)]
+          bg-[size:40px_40px]
+          dark:opacity-[0.03]
+        "
+      />
 
-      <div className="relative z-10 max-w-7xl mx-auto">
+      <div className="relative z-10 mx-auto max-w-7xl">
+
         {/* HEADER */}
-        <div className="text-center mb-14 heading">
-          <p className="text-[#037ABC] font-semibold tracking-wider mb-2">
+        <div className="heading mb-14 text-center">
+
+          <p
+            className="
+              mb-2
+              font-semibold
+              tracking-wider
+              text-[#037ABC]
+            "
+          >
             — WHY CHOOSE US
           </p>
 
-          <h2 className="text-4xl md:text-5xl font-bold font-poppins">
+          <h2
+            className="
+              text-4xl
+              font-bold
+              text-black
+              transition-all
+              duration-300
+              md:text-5xl
+              dark:text-white
+            "
+          >
             Reasons to{" "}
-            <span className="bg-gradient-to-r from-[#037ABC] to-[#004360] bg-clip-text text-transparent">
+
+            <span
+              className="
+                bg-gradient-to-r
+                from-[#037ABC]
+                to-[#004360]
+                bg-clip-text
+                text-transparent
+              "
+            >
               Partner With Us
             </span>
           </h2>
+
         </div>
 
         {/* CARDS */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div
+          className="
+            grid
+            grid-cols-1
+            gap-8
+            md:grid-cols-2
+            lg:grid-cols-3
+          "
+        >
           {data.map((item, index) => (
             <motion.div
               key={index}
               whileHover={{ y: -10 }}
-              className="card relative bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-xl transition duration-300"
+              className="
+                card
+                relative
+                rounded-xl
+                border
+                border-gray-200
+                bg-white
+                p-6
+                shadow-sm
+                transition-all
+                duration-300
+                hover:shadow-xl
+                dark:border-white/10
+                dark:bg-[#0f0f0f]
+              "
             >
               {/* NUMBER */}
-              <span className="absolute top-5 right-6 text-5xl font-bold text-gray-200">
+              <span
+                className="
+                  absolute
+                  right-6
+                  top-5
+                  text-5xl
+                  font-bold
+                  text-gray-200
+                  dark:text-white/10
+                "
+              >
                 {String(index + 1).padStart(2, "0")}
               </span>
 
               {/* ICON */}
               <div
-                className={`w-12 h-12 flex items-center justify-center rounded-lg text-white text-lg mb-4 bg-gradient-to-r ${item.gradient}`}
+                className={`
+                  mb-4
+                  flex
+                  h-12
+                  w-12
+                  items-center
+                  justify-center
+                  rounded-lg
+                  bg-gradient-to-r
+                  text-lg
+                  text-white
+                  ${item.gradient}
+                `}
               >
                 {item.icon}
               </div>
 
               {/* TITLE */}
-              <h3 className="font-poppins font-semibold text-lg mb-2 text-black">
+              <h3
+                className="
+                  mb-2
+                  text-lg
+                  font-semibold
+                  text-black
+                  transition-all
+                  duration-300
+                  dark:text-white
+                "
+              >
                 {item.title}
               </h3>
 
               {/* DESC */}
-              <p className="text-gray-600 text-sm leading-relaxed">
+              <p
+                className="
+                  text-sm
+                  leading-relaxed
+                  text-gray-600
+                  transition-all
+                  duration-300
+                  dark:text-gray-300
+                "
+              >
                 {item.desc}
               </p>
             </motion.div>
           ))}
         </div>
+
       </div>
     </section>
   );

@@ -1,6 +1,9 @@
+// src/MAIN_COMPONENT/HERO_SECTION/TRANDING_SERVICE/TrendingServices.jsx
+
 import React, { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import gsap from "gsap";
+
 import {
   FaGlobe,
   FaShoppingCart,
@@ -49,7 +52,11 @@ const TrendingServices = () => {
     gsap.fromTo(
       el.querySelector(".heading"),
       { y: 50, opacity: 0 },
-      { y: 0, opacity: 1, duration: 1 }
+      {
+        y: 0,
+        opacity: 1,
+        duration: 1,
+      }
     );
 
     gsap.fromTo(
@@ -69,29 +76,82 @@ const TrendingServices = () => {
   return (
     <section
       ref={sectionRef}
-      className="py-20 px-6 bg-gradient-to-r from-[#004360] via-[#001f2e] to-black text-white font-inter"
+      className="
+        bg-gradient-to-r
+        from-[#004360]
+        via-[#001f2e]
+        to-black
+        px-6
+        py-20
+        font-inter
+        text-white
+        transition-all
+        duration-300
+        dark:from-[#000000]
+        dark:via-[#020617]
+        dark:to-[#000000]
+      "
     >
-      <div className="max-w-7xl mx-auto">
+      <div className="mx-auto max-w-7xl">
+
         {/* HEADER */}
-        <div className="text-center mb-14 heading">
-          <p className="text-[#037ABC] font-semibold tracking-wider mb-2">
+        <div className="heading mb-14 text-center">
+
+          <p
+            className="
+              mb-2
+              font-semibold
+              tracking-wider
+              text-[#037ABC]
+            "
+          >
             — WHAT'S TRENDING
           </p>
 
-          <h2 className="text-4xl md:text-5xl font-bold font-poppins">
+          <h2
+            className="
+              text-4xl
+              font-bold
+              md:text-5xl
+            "
+          >
             Explore Our{" "}
-            <span className="bg-gradient-to-r from-[#037ABC] to-[#004360] bg-clip-text text-transparent">
+
+            <span
+              className="
+                bg-gradient-to-r
+                from-[#037ABC]
+                to-[#00bcd4]
+                bg-clip-text
+                text-transparent
+              "
+            >
               Trending Services
             </span>
           </h2>
 
-          <p className="text-gray-300 mt-3">
-            Stay ahead of the competition with our most sought-after services.
+          <p
+            className="
+              mt-3
+              text-gray-300
+              dark:text-gray-400
+            "
+          >
+            Stay ahead of the competition with our
+            most sought-after services.
           </p>
+
         </div>
 
         {/* CARDS */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div
+          className="
+            grid
+            grid-cols-1
+            gap-8
+            md:grid-cols-2
+          "
+        >
           {services.map((item, index) => (
             <motion.div
               key={index}
@@ -99,36 +159,95 @@ const TrendingServices = () => {
                 y: -8,
                 scale: 1.02,
               }}
-              className="card flex items-center justify-between bg-white/5 backdrop-blur-lg border border-white/10 rounded-xl p-6 hover:border-[#037ABC]/50 transition duration-300"
+              className="
+                card
+                flex
+                items-center
+                justify-between
+                rounded-xl
+                border
+                border-white/10
+                bg-white/5
+                p-6
+                backdrop-blur-lg
+                transition-all
+                duration-300
+                hover:border-[#037ABC]/50
+                dark:bg-white/[0.03]
+              "
             >
               {/* LEFT */}
               <div className="flex items-center gap-4">
+
                 {/* ICON */}
                 <div
-                  className={`w-14 h-14 flex items-center justify-center rounded-lg text-white text-xl bg-gradient-to-r ${item.gradient}`}
+                  className={`
+                    flex
+                    h-14
+                    w-14
+                    items-center
+                    justify-center
+                    rounded-lg
+                    bg-gradient-to-r
+                    text-xl
+                    text-white
+                    ${item.gradient}
+                  `}
                 >
                   {item.icon}
                 </div>
 
                 {/* TEXT */}
                 <div>
-                  <p className="text-xs text-[#037ABC] font-semibold mb-1">
+
+                  <p
+                    className="
+                      mb-1
+                      text-xs
+                      font-semibold
+                      text-[#037ABC]
+                    "
+                  >
                     {item.tag}
                   </p>
-                  <h3 className="font-semibold text-lg">
+
+                  <h3
+                    className="
+                      text-lg
+                      font-semibold
+                      text-white
+                    "
+                  >
                     {item.title}
                   </h3>
-                  <p className="text-sm text-gray-300">
+
+                  <p
+                    className="
+                      text-sm
+                      text-gray-300
+                      dark:text-gray-400
+                    "
+                  >
                     {item.desc}
                   </p>
+
                 </div>
               </div>
 
               {/* ARROW */}
-              <FaArrowRight className="text-gray-400 text-lg" />
+              <FaArrowRight
+                className="
+                  text-lg
+                  text-gray-400
+                  transition-all
+                  duration-300
+                  group-hover:text-[#037ABC]
+                "
+              />
             </motion.div>
           ))}
         </div>
+
       </div>
     </section>
   );

@@ -1,8 +1,9 @@
+// src/MAIN_COMPONENT/HERO_SECTION/HEROA_ABOUT_SECTION/HeroAbout.jsx
+
 import React, { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import gsap from "gsap";
 import { FaCheckCircle } from "react-icons/fa";
-import HeroImg from "../../../assets/HeroImg.png";
 
 const HomeAbout = () => {
   const sectionRef = useRef(null);
@@ -36,126 +37,170 @@ const HomeAbout = () => {
   return (
     <section
       ref={sectionRef}
-      style={{
-        padding: "90px 6%",
-        background: "#ffffff",
-        fontFamily: "'Inter', sans-serif",
-        position: "relative",
-      }}
+      className="
+        relative
+        overflow-hidden
+        bg-white
+        px-[6%]
+        py-[90px]
+        font-sans
+        transition-all
+        duration-300
+        dark:bg-[#000000]
+      "
     >
       {/* GRID BACKGROUND */}
       <div
+        className="
+          absolute
+          inset-0
+          z-0
+          dark:opacity-[0.03]
+        "
         style={{
-          position: "absolute",
-          inset: 0,
           backgroundImage:
             "linear-gradient(to right, rgba(0,0,0,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.04) 1px, transparent 1px)",
           backgroundSize: "40px 40px",
-          zIndex: 0,
         }}
       />
 
       <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: "60px",
-          position: "relative",
-          zIndex: 1,
-          flexWrap: "wrap",
-        }}
+        className="
+          relative
+          z-10
+          flex
+          flex-wrap
+          items-center
+          gap-[60px]
+        "
       >
         {/* LEFT IMAGE */}
-        <div style={{ flex: 1, position: "relative" }} className="about-image">
+        <div
+          className="about-image relative flex-1"
+        >
           <img
-            src={HeroImg}
+            src="https://res.cloudinary.com/dwnaddgih/image/upload/v1778351169/ChatGPT_Image_May_9_2026_11_55_11_PM_obtigl.png"
             alt="office"
-            style={{
-              width: "100%",
-              borderRadius: "20px",
-              boxShadow: "0 20px 40px rgba(0,0,0,0.12)",
-            }}
+            className="
+              w-full
+              rounded-[20px]
+              shadow-[0_20px_40px_rgba(0,0,0,0.12)]
+            "
           />
 
           {/* FLOATING BADGE */}
           <div
-            style={{
-              position: "absolute",
-              bottom: "-25px",
-              right: "-20px",
-              background: "linear-gradient(135deg, #037ABC, #004360)",
-              color: "#fff",
-              padding: "18px",
-              borderRadius: "14px",
-              textAlign: "center",
-              fontFamily: "'Poppins'",
-              boxShadow: "0 15px 25px rgba(0,0,0,0.2)",
-            }}
+            className="
+              absolute
+              -bottom-[25px]
+              -right-[20px]
+              rounded-[14px]
+              bg-gradient-to-br
+              from-[#037ABC]
+              to-[#004360]
+              p-[18px]
+              text-center
+              text-white
+              shadow-[0_15px_25px_rgba(0,0,0,0.2)]
+            "
           >
-            <h2 style={{ margin: 0 }}>7+</h2>
-            <p style={{ margin: 0, fontSize: "13px" }}>Years of Excellence</p>
+            <h2 className="m-0 text-[30px] font-bold">
+              7+
+            </h2>
+
+            <p className="m-0 text-[13px]">
+              Years of Excellence
+            </p>
           </div>
         </div>
 
         {/* RIGHT CONTENT */}
-        <div style={{ flex: 1 }} className="about-content">
+        <div
+          className="about-content flex-1"
+        >
+          {/* SMALL TITLE */}
           <p
-            style={{
-              color: "#037ABC",
-              fontWeight: 600,
-              marginBottom: "12px",
-              letterSpacing: "1px",
-            }}
+            className="
+              mb-3
+              font-semibold
+              tracking-[1px]
+              text-[#037ABC]
+            "
           >
             — WHO WE ARE
           </p>
 
           {/* HEADING */}
           <h2
-            style={{
-              fontSize: "42px",
-              fontWeight: "700",
-              lineHeight: "1.3",
-              fontFamily: "'Poppins'",
-              marginBottom: "20px",
-            }}
+            className="
+              mb-5
+              text-[42px]
+              font-bold
+              leading-[1.3]
+              text-black
+              transition-all
+              duration-300
+              dark:text-white
+            "
           >
             Empowering Businesses <br />
-            Through{" "}
+
             <span
-              style={{
-                background:
-                  "linear-gradient(90deg, #037ABC, #6a5acd)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-              }}
+              className="
+                bg-gradient-to-r
+                from-[#037ABC]
+                to-[#6a5acd]
+                bg-clip-text
+                text-transparent
+              "
             >
               Smart Technology
             </span>
           </h2>
 
           {/* TEXT */}
-          <p style={{ color: "#555", lineHeight: "1.8" }}>
-            Trisang Software Developers Pvt Ltd is a full-service technology
-            company based in Bhubaneswar, Odisha. We specialize in building robust
-            digital products — from responsive websites and mobile apps to
+          <p
+            className="
+              leading-[1.8]
+              text-[#555]
+              transition-all
+              duration-300
+              dark:text-gray-300
+            "
+          >
+            Trisang Software Developers Pvt Ltd is a full-service
+            technology company based in Bhubaneswar, Odisha.
+            We specialize in building robust digital products —
+            from responsive websites and mobile apps to
             SEO-driven marketing campaigns and professional IT training.
           </p>
 
-          <p style={{ color: "#555", lineHeight: "1.8", marginTop: "10px" }}>
-            Our team of passionate developers, designers, and strategists work
-            together to deliver solutions that are not just visually stunning but
-            also performance-optimized and business-driven.
+          <p
+            className="
+              mt-[10px]
+              leading-[1.8]
+              text-[#555]
+              transition-all
+              duration-300
+              dark:text-gray-300
+            "
+          >
+            Our team of passionate developers, designers,
+            and strategists work together to deliver solutions
+            that are not just visually stunning but also
+            performance-optimized and business-driven.
           </p>
 
           {/* FEATURES */}
           <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "1fr 1fr",
-              gap: "10px 30px",
-              marginTop: "20px",
-            }}
+            className="
+              mt-5
+              grid
+              grid-cols-1
+              gap-x-[30px]
+              gap-y-[10px]
+              sm:grid-cols-2
+            "
           >
             {[
               "Client-First Approach",
@@ -165,14 +210,27 @@ const HomeAbout = () => {
             ].map((item, i) => (
               <div
                 key={i}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "10px",
-                }}
+                className="
+                  flex
+                  items-center
+                  gap-[10px]
+                "
               >
-                <FaCheckCircle color="#037ABC" />
-                <span style={{ fontSize: "14px" }}>{item}</span>
+                <FaCheckCircle
+                  className="text-[#037ABC]"
+                />
+
+                <span
+                  className="
+                    text-[14px]
+                    text-black
+                    transition-all
+                    duration-300
+                    dark:text-gray-200
+                  "
+                >
+                  {item}
+                </span>
               </div>
             ))}
           </div>
@@ -181,18 +239,22 @@ const HomeAbout = () => {
           <motion.button
             whileHover={{ scale: 1.08 }}
             whileTap={{ scale: 0.95 }}
-            style={{
-              marginTop: "30px",
-              padding: "14px 30px",
-              background: "linear-gradient(135deg, #037ABC, #004360)",
-              border: "none",
-              color: "#fff",
-              borderRadius: "10px",
-              fontWeight: "600",
-              fontFamily: "'Poppins'",
-              cursor: "pointer",
-              boxShadow: "0 10px 20px rgba(0,0,0,0.15)",
-            }}
+            className="
+              mt-[30px]
+              rounded-[10px]
+              border-none
+              bg-gradient-to-br
+              from-[#037ABC]
+              to-[#004360]
+              px-[30px]
+              py-[14px]
+              font-semibold
+              text-white
+              shadow-[0_10px_20px_rgba(0,0,0,0.15)]
+              transition-all
+              duration-300
+              cursor-pointer
+            "
           >
             Learn More →
           </motion.button>
